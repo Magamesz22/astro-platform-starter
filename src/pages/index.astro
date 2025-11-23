@@ -1,19 +1,100 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import Markdown from '../components/Markdown.astro';
-
-const explainer = `
-An Astro website can go way beyond static pages - on the right platform.
-
-Netlify supports not only [Streaming SSR](https://docs.astro.build/en/guides/server-side-rendering/#html-streaming) and fast [Edge Middleware](https://docs.astro.build/en/guides/middleware/), but also [on-demand revalidation](https://www.netlify.com/blog/cache-tags-and-purge-api-on-netlify/) and [stale-while-revalidate](https://www.netlify.com/blog/swr-and-fine-grained-cache-control/). 
-Any page or data can be rebuilt only when needed, without site visitors ever getting a performance hit.
-`;
+import RubikonLayout from '../layouts/RubikonLayout.astro';
 ---
 
-<Layout title="Welcome to Astro.">
-    <h1 class="mb-10">Netlify Platform Starter for Astro</h1>
-    <Markdown content={explainer} class="mb-10 text-lg" />
-    <p>
-        <a href="https://docs.netlify.com/frameworks/astro/" class="btn btn-lg sm:min-w-64">Read the Docs</a>
-    </p>
-</Layout>
+<RubikonLayout title="RubikonPC - Prémium PC alkatrészek">
+<style>
+  body { margin:0; font-family:Arial, sans-serif; background:#0d0d0d; color:#fff; }
+  header { background:#111; padding:20px; display:flex; justify-content:space-between; align-items:center; border-bottom:3px solid #ff4b4b; }
+  nav a { margin:0 15px; color:#fff; text-decoration:none; font-weight:700; }
+  nav a:hover { color:#ff4b4b; }
+  .logo img { height:55px; }
+
+  .sidebar { width:220px; background:#111; padding:20px; float:left; min-height:100vh; }
+  .sidebar h3 { border-bottom:2px solid #ff4b4b; padding-bottom:10px; }
+  .sidebar-item { margin:15px 0; cursor:pointer; display:flex; align-items:center; }
+  .sidebar-item img { width:40px; margin-right:10px; }
+
+  .hero { margin-left:240px; padding:40px; background:#1a1a1a; border-bottom:3px solid #ff4b4b; }
+  .hero h1 { font-size:42px; background:linear-gradient(135deg,#ff4b4b,#ff7f2a,#ffb000,#ffd84d,#a0e060,#35c49b,#0097e8,#00c8a3,#0095ff); -webkit-background-clip:text; background-clip:text; color:transparent; }
+
+  .content { margin-left:240px; padding:20px; }
+  .products { display:grid; grid-template-columns:repeat(auto-fill, minmax(250px,1fr)); gap:20px; }
+  .product { background:#1a1a1a; padding:20px; border-radius:10px; border:2px solid #333; text-align:center; transition:0.3s; }
+  .product:hover { border-color:#ff4b4b; transform:scale(1.03); }
+  .product img { width:100%; height:150px; object-fit:contain; }
+  .btn { padding:10px 15px; background:#ff4b4b; border:none; border-radius:6px; color:#fff; cursor:pointer; font-weight:700; }
+  .btn:hover { background:#ff7f2a; }
+
+  footer { margin-left:240px; padding:20px; background:#111; margin-top:40px; border-top:2px solid #ff4b4b; }
+
+  @media (max-width: 768px) {
+    .sidebar { width:100%; float:none; min-height:auto; }
+    .hero, .content, footer { margin-left:0; }
+    header { flex-direction:column; gap:15px; }
+    nav { display:flex; flex-wrap:wrap; justify-content:center; }
+  }
+</style>
+
+<header>
+  <div class="logo">
+    <img src="/images/rubikonpc-logo.png" alt="RubikonPC Logo" />
+  </div>
+  <nav>
+    <a href="#">Főoldal</a>
+    <a href="#">Használt alkatrész eladása</a>
+    <a href="#">Beszámítás</a>
+    <a href="#">Kapcsolat</a>
+    <a href="#">Adatvédelem</a>
+  </nav>
+</header>
+
+<div class="sidebar">
+  <h3>Kategóriák</h3>
+  <div class="sidebar-item"><img src="https://via.placeholder.com/40?text=CPU" alt="CPU"> CPU-k</div>
+  <div class="sidebar-item"><img src="https://via.placeholder.com/40?text=GPU" alt="GPU"> Videókártyák</div>
+  <div class="sidebar-item"><img src="https://via.placeholder.com/40?text=RAM" alt="RAM"> RAM</div>
+  <div class="sidebar-item"><img src="https://via.placeholder.com/40?text=SSD" alt="SSD"> SSD</div>
+  <div class="sidebar-item"><img src="https://via.placeholder.com/40?text=MB" alt="Alaplap"> Alaplapok</div>
+</div>
+
+<div class="hero">
+  <h1>Üdvözlünk a RubikonPC-n!</h1>
+  <p>Bevizsgált, tesztelt, prémium PC alkatrészek. Automatikus BESZÁMÍTÁS már a főoldalon!</p>
+</div>
+
+<div class="content">
+  <h2>Ajánlott termékek</h2>
+
+  <section class="products">
+    <div class="product">
+      <img src="https://via.placeholder.com/300x150?text=Ryzen+3600" alt="AMD Ryzen 5 3600" />
+      <h3>AMD Ryzen 5 3600</h3>
+      <p>45 000 Ft</p>
+      <button class="btn">Kosárba</button>
+      <button class="btn" style="background:#0097e8;margin-top:10px;">Beszámítás</button>
+    </div>
+
+    <div class="product">
+      <img src="https://via.placeholder.com/300x150?text=GTX+1660" alt="NVIDIA GTX 1660" />
+      <h3>NVIDIA GTX 1660</h3>
+      <p>75 000 Ft</p>
+      <button class="btn">Kosárba</button>
+      <button class="btn" style="background:#0097e8;margin-top:10px;">Beszámítás</button>
+    </div>
+
+    <div class="product">
+      <img src="https://via.placeholder.com/300x150?text=16GB+DDR4" alt="Corsair 16GB DDR4" />
+      <h3>Corsair 16GB DDR4</h3>
+      <p>12 000 Ft</p>
+      <button class="btn">Kosárba</button>
+      <button class="btn" style="background:#0097e8;margin-top:10px;">Beszámítás</button>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <p>RubikonPC © 2025 – Minden jog fenntartva.</p>
+  <p><a href="#" style="color:#ff4b4b;">Adatvédelmi szabályzat</a> | <a href="#" style="color:#ff4b4b;">Kapcsolat</a></p>
+</footer>
+</RubikonLayout>
